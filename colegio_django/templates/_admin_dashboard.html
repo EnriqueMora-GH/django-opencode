@@ -1,0 +1,58 @@
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <div class="fw-bold fs-3 text-primary">{{ stats.total_cursos }}</div>
+      <div class="text-muted small">Total cursos</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <div class="fw-bold fs-3 text-success">{{ stats.total_estudiantes }}</div>
+      <div class="text-muted small">Estudiantes</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <div class="fw-bold fs-3 text-info">{{ stats.total_profesores }}</div>
+      <div class="text-muted small">Profesores</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <div class="fw-bold fs-3 text-warning">{{ stats.total_administrativos }}</div>
+      <div class="text-muted small">Administrativos</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="fw-bold mb-0">Últimos cursos</h6>
+        <a href="{% url 'web:cursos' %}" class="btn btn-sm btn-outline-primary">Ver todos</a>
+      </div>
+      <table class="table table-sm mb-0">
+        <thead><tr><th>Curso</th><th>Código</th><th>Alumnos</th></tr></thead>
+        <tbody>
+          {% for c in last_courses %}
+            <tr><td>{{ c.name }}</td><td>{{ c.code }}</td><td>{{ c.students_count }}</td></tr>
+          {% empty %}
+            <tr><td colspan="3" class="text-muted">Sin cursos</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h6 class="fw-bold mb-2">Gestión rápida</h6>
+      <div class="d-grid gap-2">
+        <a href="/admin/" class="btn btn-outline-dark btn-sm text-start"><i class="bi bi-gear"></i> Panel de Administración Django</a>
+        <a href="{% url 'web:curso_create' %}" class="btn btn-outline-primary btn-sm text-start"><i class="bi bi-plus-circle"></i> Crear nuevo curso</a>
+        <a href="{% url 'web:notas' %}" class="btn btn-outline-success btn-sm text-start"><i class="bi bi-clipboard-data"></i> Gestionar notas</a>
+        <a href="{% url 'web:tareas' %}" class="btn btn-outline-warning btn-sm text-start"><i class="bi bi-journal-check"></i> Gestionar tareas</a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Cursos — Colegio San Miguel{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Cursos</h4>
+  {% if is_professor %}
+    <a href="{% url 'web:curso_create' %}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> Nuevo curso</a>
+  {% endif %}
+</div>
+
+<div class="row g-3">
+  {% for course in courses %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card p-3 h-100">
+        <div class="d-flex justify-content-between">
+          <h6 class="fw-bold mb-1">{{ course.name }}</h6>
+          <span class="badge bg-secondary">{{ course.code }}</span>
+        </div>
+        <p class="text-muted small mb-2">{{ course.description|truncatewords:15 }}</p>
+        <div class="d-flex justify-content-between small text-muted mb-2">
+          <span><i class="bi bi-people"></i> {{ course.students.count }} alumnos</span>
+          <span><i class="bi bi-person-badge"></i> {{ course.professors.count }} profes</span>
+        </div>
+        <a href="{% url 'web:curso_detail' course.id %}" class="btn btn-outline-primary btn-sm w-100">Ver curso</a>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col"><div class="alert alert-info">No hay cursos disponibles.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

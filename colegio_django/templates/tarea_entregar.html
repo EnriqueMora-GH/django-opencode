@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Entregar tarea — Colegio San Miguel{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <a href="{% url 'web:tareas' %}" class="text-decoration-none text-muted small">&larr; Volver a tareas</a>
+  <h4 class="fw-bold mb-0 mt-1">Entregar: {{ tarea.title }}</h4>
+  <small class="text-muted">{{ tarea.subject_name }}</small>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    {% if tarea.description %}
+      <div class="card p-3 mb-3">
+        <h6 class="fw-semibold">Descripción</h6>
+        <p class="small text-muted mb-0">{{ tarea.description }}</p>
+      </div>
+    {% endif %}
+    <div class="card p-4">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="assignment" value="{{ tarea.id }}">
+        <div class="mb-3">
+          <label class="form-label">Archivo (PDF, Word, etc.)</label>
+          <input type="file" name="file" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Comentario (opcional)</label>
+          <textarea name="comment" class="form-control" rows="2" placeholder="Notas para el profesor..."></textarea>
+        </div>
+        {% if error %}
+          <div class="alert alert-danger py-2 small">{{ error }}</div>
+        {% endif %}
+        <button type="submit" class="btn btn-success w-100"><i class="bi bi-upload"></i> Entregar tarea</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

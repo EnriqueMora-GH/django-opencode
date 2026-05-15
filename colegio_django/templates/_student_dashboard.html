@@ -1,0 +1,42 @@
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card p-3 text-center">
+      <div class="fw-bold fs-3 text-primary">{{ stats.cursos }}</div>
+      <div class="text-muted small">Cursos inscritos</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 text-center">
+      <div class="fw-bold fs-3 text-success">{{ stats.notas }}</div>
+      <div class="text-muted small">Notas registradas</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 text-center">
+      <div class="fw-bold fs-3 text-warning">{{ stats.tareas_pendientes }}</div>
+      <div class="text-muted small">Tareas pendientes</div>
+    </div>
+  </div>
+</div>
+
+<h5 class="fw-semibold mb-3">Mis Cursos</h5>
+<div class="row g-3">
+  {% for course in courses %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card p-3 h-100">
+        <div class="d-flex justify-content-between">
+          <h6 class="fw-bold mb-1">{{ course.name }}</h6>
+          <span class="badge bg-secondary">{{ course.code }}</span>
+        </div>
+        <p class="text-muted small mb-2">{{ course.description|truncatewords:15 }}</p>
+        <div class="d-flex justify-content-between small text-muted mb-2">
+          <span><i class="bi bi-people"></i> {{ course.students_count }} alumnos</span>
+          <span><i class="bi bi-person-badge"></i> {{ course.professors_count }} profes</span>
+        </div>
+        <a href="{% url 'web:curso_detail' course.id %}" class="btn btn-outline-primary btn-sm w-100">Ver curso</a>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col"><div class="alert alert-info">No estás inscrito en ningún curso.</div></div>
+  {% endfor %}
+</div>

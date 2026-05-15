@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Entregas — Colegio San Miguel{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Entregas</h4>
+</div>
+
+<div class="card p-3">
+  <div class="table-responsive">
+    <table class="table table-hover small mb-0">
+      <thead>
+        <tr>
+          <th>Estudiante</th>
+          <th>Tarea</th>
+          <th>Materia</th>
+          <th>Comentario</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entrega in entregas %}
+          <tr>
+            <td class="fw-semibold">{{ entrega.student_name }}</td>
+            <td>{{ entrega.assignment_title }}</td>
+            <td>{{ entrega.assignment.subject.name }}</td>
+            <td>{{ entrega.comment|default:"—" }}</td>
+            <td class="text-muted">{{ entrega.submitted_at|date:"d/m/Y H:i" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-center text-muted py-3">Sin entregas</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

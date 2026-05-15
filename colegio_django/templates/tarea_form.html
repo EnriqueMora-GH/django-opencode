@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Nueva tarea — Colegio San Miguel{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <a href="{% url 'web:tareas' %}" class="text-decoration-none text-muted small">&larr; Volver a tareas</a>
+  <h4 class="fw-bold mb-0 mt-1">Nueva tarea</h4>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">Materia</label>
+          <select name="subject" class="form-select" required>
+            <option value="">Seleccionar...</option>
+            {% for s in subjects %}
+              <option value="{{ s.id }}" {% if request.GET.subject == s.id|stringformat:"s" %}selected{% endif %}>{{ s.name }} - {{ s.course.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Título</label>
+          <input type="text" name="title" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Descripción</label>
+          <textarea name="description" class="form-control" rows="3"></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Archivo (opcional)</label>
+          <input type="file" name="file" class="form-control">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Fecha de entrega</label>
+          <input type="datetime-local" name="due_date" class="form-control">
+        </div>
+        {% if error %}
+          <div class="alert alert-danger py-2 small">{{ error }}</div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary w-100">Crear tarea</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

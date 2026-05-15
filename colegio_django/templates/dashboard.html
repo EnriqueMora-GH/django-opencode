@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Colegio San Miguel{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">
+    {% if user.role == "STUDENT" %}
+      Mis Cursos
+    {% elif user.role == "PROFESSOR" %}
+      Mis Cursos (Profesor)
+    {% else %}
+      Panel de Administración
+    {% endif %}
+  </h4>
+  <span class="badge bg-primary badge-role">{{ user.get_role_display }}</span>
+</div>
+
+{% if user.role == "STUDENT" %}
+  {% include "_student_dashboard.html" %}
+{% elif user.role == "PROFESSOR" %}
+  {% include "_professor_dashboard.html" %}
+{% else %}
+  {% include "_admin_dashboard.html" %}
+{% endif %}
+{% endblock %}

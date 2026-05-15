@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Tareas — Colegio San Miguel{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Tareas</h4>
+  {% if user.role == "PROFESSOR" or user.role == "ADMIN" %}
+    <a href="{% url 'web:tarea_create' %}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> Nueva tarea</a>
+  {% endif %}
+</div>
+
+{% if user.role == "PROFESSOR" or user.role == "ADMIN" %}
+<form method="get" class="row g-2 mb-3">
+  <div class="col-auto">
+    <select name="subject" class="form-select form-select-sm" onchange="this.form.submit()">
+      <option value="">Todas las materias</option>
+      {% for s in subjects %}
+        <option value="{{ s.id }}" {% if request.GET.subject == s.id|stringformat:"s" %}selected{% endif %}>{{ s.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+</form>
+{% endif %}
+
+<div class="row g-3">
+  {% for tarea in tareas %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card p-3 h-100">
+        <div class="d-flex justify-content-between mb-2">
+          <h6 class="fw-bold mb-0">{{ tarea.title }}</h6>
+          <span class="badge bg-secondary">{{ tarea.subject_name }}</span>
+        </div>
+        <p class="small text-muted mb-2">{{ tarea.description|truncatewords:20 }}</p>
+        {% if tarea.due_date %}
+          <div class="small mb-2">
+            <i class="bi bi-calendar-event"></i> Entrega: {{ tarea.due_date|date:"d/m/Y H:i" }}
+          </div>
+        {% endif %}
+        {% if user.role == "STUDENT" %}
+          <a href="{% url 'web:tarea_entregar' tarea.id %}" class="btn btn-outline-primary btn-sm mt-auto">Entregar tarea</a>
+        {% else %}
+          <div class="d-flex gap-2 mt-auto">
+            <a href="{% url 'web:entregas' %}?assignment={{ tarea.id }}" class="btn btn-outline-info btn-sm flex-fill">Ver entregas</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <div class="col"><div class="alert alert-info">Sin tareas disponibles.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

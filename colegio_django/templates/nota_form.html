@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Nueva nota — Colegio San Miguel{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <a href="{% url 'web:notas' %}" class="text-decoration-none text-muted small">&larr; Volver a notas</a>
+  <h4 class="fw-bold mb-0 mt-1">Nueva nota</h4>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">Estudiante</label>
+          <select name="student" class="form-select" required>
+            <option value="">Seleccionar...</option>
+            {% for s in students %}
+              <option value="{{ s.id }}">{{ s.get_full_name|default:s.username }} ({{ s.dni|default:'' }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Materia</label>
+          <select name="subject" class="form-select" required>
+            <option value="">Seleccionar...</option>
+            {% for s in subjects %}
+              <option value="{{ s.id }}" {% if request.GET.subject == s.id|stringformat:"s" %}selected{% endif %}>{{ s.name }} - {{ s.course.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Nota (0-10)</label>
+          <input type="number" name="value" class="form-control" step="0.01" min="0" max="10" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Descripción</label>
+          <input type="text" name="description" class="form-control" placeholder="Ej: Examen parcial, TP final...">
+        </div>
+        {% if error %}
+          <div class="alert alert-danger py-2 small">{{ error }}</div>
+        {% endif %}
+        <button type="submit" class="btn btn-success w-100">Guardar nota</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
